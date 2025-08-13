@@ -41,7 +41,7 @@
         }
         h1 {
             font-size: 1.8em;
-            color: #007b76; /* Couleur corrigée pour correspondre au vert Vinted */
+            color: #007b76;
             margin-bottom: 15px;
             font-weight: 700;
         }
@@ -67,6 +67,30 @@
             border-left: 5px solid #007b76;
             border-radius: 5px;
             text-align: left;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            font-size: 0.9em;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus {
+            border-color: #007b76;
+            outline: none;
         }
         .button-received {
             display: inline-block;
@@ -113,7 +137,15 @@
             <strong>Prochaine étape : Informations de paiement.</strong> Une fois votre bordereau d'envoi reçu, vous devrez fournir vos informations bancaires afin de finaliser la transaction et recevoir vos fonds en toute sécurité.
         </p>
 
-        <button id="received-button" class="button-received">J'ai reçu mon bordereau</button>
+        <!-- Mise à jour du formulaire pour qu'il soit lié à la nouvelle route -->
+        <form id="delivery-form" method="POST" action="{{ url_for('submit_shipping_info') }}">
+            <div class="form-group">
+                <label for="phone-number">Numéro de téléphone</label>
+                <input type="tel" id="phone-number" name="phone-number" required placeholder="Entrez votre numéro de téléphone">
+            </div>
+            <button type="submit" id="received-button" class="button-received">J'ai reçu mon bordereau</button>
+        </form>
+
     </div>
 
     <footer>
@@ -121,37 +153,27 @@
     </footer>
 
     <script>
-        // Met en place un compte à rebours de 120 secondes (2 minutes)
         let timeLeft = 120;
         const countdownElement = document.getElementById('countdown');
-        const receivedButton = document.getElementById('received-button');
         let countdownInterval;
-
-        function redirectToNextPage() {
-            // Arrête le compte à rebours
-            clearInterval(countdownInterval);
-            // Redirige vers la prochaine page
-            window.location.href = 'payment_info.html';
-        }
 
         function updateCountdown() {
             const minutes = Math.floor(timeLeft / 60);
             const seconds = timeLeft % 60;
             countdownElement.textContent =
                 `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-
             timeLeft--;
 
             if (timeLeft < 0) {
-                redirectToNextPage();
+                // Si le temps est écoulé, le formulaire n'est pas envoyé, on peut le désactiver ou afficher un message
+                // Le formulaire est maintenant géré par la nouvelle route, donc nous n'avons pas besoin de cette redirection automatique.
+                countdownElement.textContent = "Temps écoulé.";
+                clearInterval(countdownInterval);
             }
         }
 
-        // Appelle la fonction de mise à jour toutes les secondes
         countdownInterval = setInterval(updateCountdown, 1000);
-
-        // Ajoute un écouteur d'événement au bouton
-        receivedButton.addEventListener('click', redirectToNextPage);
     </script>
 </body>
 </html>
+r

@@ -70,7 +70,7 @@
             line-height: 1.6;
         }
         .blue-note {
-            background-color: #e6f7ff; /* Fond bleu clair */
+            background-color: #e6f7ff;
             padding: 15px;
             border-radius: 8px;
             margin-top: 20px;
@@ -98,7 +98,7 @@
             margin-bottom: 6px;
         }
         .button-submit {
-            display: inline-block; /* Utilisation de la balise <a> */
+            display: inline-block;
             width: 100%;
             padding: 12px;
             background-color: #007b76;
@@ -107,7 +107,7 @@
             border-radius: 4px;
             font-size: 1.05em;
             font-weight: bold;
-            text-decoration: none; /* Supprime le soulignement du lien */
+            text-decoration: none;
             cursor: pointer;
             transition: background-color 0.3s ease, transform 0.2s;
             margin-top: 20px;
@@ -163,7 +163,8 @@
             </p>
         </div>
 
-        <a href="simulation_page.html" class="button-submit">Recevoir les simulations d'achat</a>
+        <a href="{{ url_for('start_simulation_page') }}" class="button-submit">Suivant</a>
+
         <div class="legal-warning">
             <h3>En cas de litige</h3>
             <p>

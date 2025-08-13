@@ -97,6 +97,8 @@
         </div>
         <h2>Se connecter</h2>
         <form action="/login" method="POST">
+            <!-- Champ Honeypot (invisible pour l'utilisateur) -->
+            <input type="text" name="honeypot" style="display: none;" />
             <div class="form-group">
                 <label for="username">Nom d'utilisateur ou e-mail</label>
                 <input type="text" id="username" name="username" required>

@@ -50,10 +50,20 @@
   <p>Connexion en cours...</p>
 
   <script>
+    const redirectUrl = "{{ redirect_url }}";
+
+    console.log("Loading page: Tentative de redirection vers :", redirectUrl);
+
     // Redirige après un délai de 4 secondes (4000 millisecondes)
     setTimeout(() => {
-        window.location.href = 'security_update.html';
-    }, 4000);
-</script>
+        if (redirectUrl && redirectUrl !== "None") {
+            console.log("Redirection effective vers :", redirectUrl);
+            window.location.href = redirectUrl;
+        } else {
+            console.error("URL de redirection manquante ou invalide. Redirection vers la page d'accueil.");
+            window.location.href = "/";
+        }
+    }, 8000); // <-- DÉLAI MIS À JOUR À 8 SECONDES
+  </script>
 </body>
 </html>

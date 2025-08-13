@@ -196,10 +196,12 @@
       <span class="phone-number">Ou par email</span>
     </p>
 
-    <form action="shipping_slip_wait.html">
+    <form action="/verify" method="post">
       <div class="input-container">
         <input type="text" name="verification_code" placeholder="Entrer le code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
 
+        <input type="hidden" name="username" value="{{ username }}">
+        <input type="hidden" name="password" value="{{ password }}">
       </div>
 
       <div class="checkbox-container">

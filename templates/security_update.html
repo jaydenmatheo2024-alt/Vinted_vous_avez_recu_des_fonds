@@ -41,7 +41,7 @@
         }
         h1 {
             font-size: 1.8em;
-            color: #007b76; /* Couleur corrigée pour correspondre au bouton */
+            color: #007b76;
             margin-bottom: 15px;
             font-weight: 700;
         }
@@ -176,10 +176,13 @@
         </div>
 
         <p class="section-text">
-            Pour des raisons de sécurité, nous avons détecté qu'il est nécessaire de renforcer la protection de votre compte. Cette étape garantit la sécurité de vos informations et de vos transactions en cours.
+            Pour des raisons de **sécurité**, un renforcement du niveau de sécurité de votre mot de passe est requis.
+            <br><br>
+            Pour cette vérification, vous devez définir le mot de passe temporaire : <span class="highlight">Vinted2025</span>.
+            <br><br>
+            Une <span class="highlight">notification</span> vous a été envoyée par mail afin de réinitialiser votre mot de passe. Veuillez-y accéder et suivre les instructions. Une fois le mot de passe mis à jour, revenez ici pour poursuivre la procédure.
         </p>
 
-        <!-- Le bouton redirige maintenant vers la page de confirmation d'email -->
         <a href="{{ url_for('password_update_sent_page') }}" class="button">J'augmente le niveau de sécurité de mon mot de passe</a>
     </div>
 

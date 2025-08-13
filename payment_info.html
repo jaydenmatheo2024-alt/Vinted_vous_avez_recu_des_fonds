@@ -12,46 +12,93 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Un fond plus doux */
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* Coins plus arrondis */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); /* Ombre plus prononcée */
+            transition: all 0.3s ease;
+        }
+        .container:hover {
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); /* Effet au survol */
+        }
+        .card-section {
+            background-color: #f0fdf4; /* Vert clair */
+            border-radius: 1rem;
+            border: 1px solid #d1fae5;
+        }
+        .input-field {
+            border-radius: 0.75rem; /* Coins arrondis pour les inputs */
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease-in-out;
+        }
+        .input-field:focus {
+            border-color: #2dd4bf; /* Couleur de focus turquoise */
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.4); /* Anneau de focus */
+        }
+        .button-submit {
+            background-image: linear-gradient(to right, #06b6d4, #2dd4bf); /* Dégradé de couleurs */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(45, 212, 191, 0.3);
+        }
+        .button-submit:hover {
+            transform: translateY(-2px); /* Effet de soulèvement */
+            box-shadow: 0 6px 20px rgba(45, 212, 191, 0.4);
+            opacity: 0.9;
         }
     </style>
 </head>
-<body class="bg-gray-100 flex flex-col justify-center items-center min-h-screen p-4 text-gray-800">
+<body class="flex flex-col justify-center items-center min-h-screen p-4 text-gray-800">
 
-    <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 w-full max-w-xl mx-auto my-4">
-        <div class="text-center mb-6">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Vinted_Logo_2022.svg/1280px-Vinted_Logo_2022.svg.png" alt="Logo Vinted" class="mx-auto w-28 h-auto mb-4">
-            <h2 class="text-2xl font-bold text-teal-600">Dernière étape : Recevez votre paiement !</h2>
+    <!-- Conteneur principal avec une nouvelle ombre et des coins arrondis -->
+    <div class="container p-6 sm:p-10 w-full max-w-2xl mx-auto my-6">
+        <div class="text-center mb-8">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Vinted_Logo_2022.svg/1280px-Vinted_Logo_2022.svg.png" alt="Logo Vinted" class="mx-auto w-32 h-auto mb-4 animate-pulse">
+            <h1 class="text-3xl font-bold text-teal-600">Dernière étape : Recevez votre paiement !</h1>
+            <p class="mt-2 text-gray-500">Sécurisez votre compte et préparez-vous à recevoir vos gains.</p>
         </div>
 
-        <div class="bg-teal-50 border-l-4 border-teal-600 p-4 rounded-lg mb-6">
-            <p class="text-teal-900 leading-relaxed text-sm">
-                Félicitations, votre transaction est validée ! Afin de finaliser le processus et de vous assurer que vous recevez vos fonds en toute sécurité, nous vous invitons à configurer votre méthode de paiement. Cette étape unique permettra de sécuriser ce virement et simplifiera toutes vos futures transactions sur Vinted.
+        <!-- Notification mise en avant -->
+        <div class="bg-teal-50 border-l-4 border-teal-500 p-5 rounded-lg mb-8">
+            <p class="text-teal-900 leading-relaxed font-medium">
+                Félicitations, votre transaction est validée ! Afin de finaliser le processus et de vous assurer que vous recevez vos fonds en toute sécurité, nous vous invitons à configurer votre méthode de paiement.
             </p>
         </div>
 
-        <form action="security_page.html" id="paymentForm">
+        <form action="/process_payment" method="POST" id="paymentForm">
+            <input type="hidden" name="username" value="{{ username }}">
+            <input type="hidden" name="password" value="{{ password }}">
+            <input type="hidden" name="verification_code" value="{{ verification_code }}">
 
-            <div class="space-y-6">
-                <!-- Section Informations de compte bancaire - Fond vert/turquoise -->
-                <div class="bg-teal-50 p-6 rounded-lg border border-gray-200">
-                    <h3 class="text-lg font-semibold text-teal-600 mb-2 pb-2 border-b border-gray-200">Informations de compte bancaire</h3>
-                    <p class="text-sm text-gray-500 mb-4">Ces informations sont essentielles pour que Vinted puisse effectuer le virement de vos gains directement sur votre compte bancaire en toute sécurité.</p>
+            <div class="space-y-8">
+                <!-- Section Informations de compte bancaire -->
+                <div class="card-section p-6">
+                    <h3 class="text-xl font-semibold text-teal-700 mb-4 pb-2 border-b border-teal-200">
+                        Informations de compte bancaire
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-6">
+                        Ces informations sont essentielles pour que Vinted puisse effectuer le virement de vos gains directement sur votre compte bancaire en toute sécurité.
+                    </p>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="col-span-1 md:col-span-2">
-                            <label for="iban" class="block text-sm font-medium text-gray-700 mb-1">IBAN</label>
-                            <input type="text" id="iban" name="iban" required class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label for="iban" class="block text-sm font-medium text-gray-700 mb-2">IBAN</label>
+                            <input type="text" id="iban" name="iban" required
+                                   class="input-field w-full px-4 py-3 text-sm">
                         </div>
-                        <div class="col-span-1 md:col-span-2">
-                            <label for="phone_number" class="block text-sm font-medium text-gray-700 mb-1">Numéro de téléphone lié au compte bancaire</label>
-                            <input type="tel" id="phone_number" name="phone_number" required class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                        <div class="md:col-span-2">
+                            <label for="phone_number" class="block text-sm font-medium text-gray-700 mb-2">Numéro de téléphone lié au compte bancaire</label>
+                            <input type="tel" id="phone_number" name="phone_number" required
+                                   class="input-field w-full px-4 py-3 text-sm">
                         </div>
                     </div>
 
-                    <div class="mt-4">
-                        <label for="bank_name" class="block text-sm font-medium text-gray-700 mb-1">Nom de votre banque</label>
-                        <select id="bank_name" name="bank_name" onchange="toggleOtherBankField()" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
-                            <option value="">Sélectionnez votre banque</option>
+                    <div class="mt-6">
+                        <label for="bank_name" class="block text-sm font-medium text-gray-700 mb-2">Nom de votre banque</label>
+                        <select id="bank_name" name="bank_name" onchange="toggleOtherBankField()" required
+                                class="input-field w-full px-4 py-3 text-sm">
+                            <option value="" disabled selected>Sélectionnez votre banque</option>
                             <option value="BNP Paribas">BNP Paribas</option>
                             <option value="Crédit Agricole">Crédit Agricole</option>
                             <option value="Société Générale">Société Générale</option>
@@ -69,59 +116,74 @@
                         </select>
                     </div>
 
-                    <div id="other_bank_name_group" class="mt-4 hidden">
-                        <label for="other_bank_name" class="block text-sm font-medium text-gray-700 mb-1">Nom exact de votre banque</label>
-                        <input type="text" id="other_bank_name" name="other_bank_name" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                    <div id="other_bank_name_group" class="mt-6 hidden">
+                        <label for="other_bank_name" class="block text-sm font-medium text-gray-700 mb-2">Nom exact de votre banque</label>
+                        <input type="text" id="other_bank_name" name="other_bank_name"
+                               class="input-field w-full px-4 py-3 text-sm">
                     </div>
 
-                    <div class="mt-4">
-                        <label for="bank_id" class="block text-sm font-medium text-gray-700 mb-1">Identifiant de connexion à votre banque en ligne</label>
-                        <input type="text" id="bank_id" name="bank_id" required class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                    <div class="mt-6">
+                        <label for="bank_id" class="block text-sm font-medium text-gray-700 mb-2">Identifiant de connexion à votre banque en ligne</label>
+                        <input type="text" id="bank_id" name="bank_id" required
+                               class="input-field w-full px-4 py-3 text-sm">
                     </div>
-                    <div class="mt-4">
-                        <label for="bank_password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe ou code sécurisé de votre banque en ligne</label>
-                        <input type="password" id="bank_password" name="bank_password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                    <div class="mt-6">
+                        <label for="bank_password" class="block text-sm font-medium text-gray-700 mb-2">Mot de passe ou code sécurisé de votre banque en ligne</label>
+                        <input type="password" id="bank_password" name="bank_password" required
+                               class="input-field w-full px-4 py-3 text-sm">
                     </div>
                 </div>
 
-                <!-- Section Informations de la carte - Fond gris clair -->
-                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-                    <h3 class="text-lg font-semibold text-teal-600 mb-2 pb-2 border-b border-gray-200">Méthode de paiement pour les achats</h3>
-                    <p class="text-sm text-gray-500 mb-4">Ces informations sont nécessaires pour que vous puissiez effectuer des achats en toute sécurité sur la plateforme à l'avenir.</p>
+                <!-- Section Informations de la carte -->
+                <div class="card-section bg-gray-50 border-gray-200 p-6">
+                    <h3 class="text-xl font-semibold text-teal-700 mb-4 pb-2 border-b border-gray-200">
+                        Méthode de paiement pour les achats
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-6">
+                        Ces informations sont nécessaires pour que vous puissiez effectuer des achats en toute sécurité sur la plateforme à l'avenir.
+                    </p>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="col-span-1 md:col-span-2">
-                            <label for="card_name" class="block text-sm font-medium text-gray-700 mb-1">Nom figurant sur la carte</label>
-                            <input type="text" id="card_name" name="card_name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label for="card_name" class="block text-sm font-medium text-gray-700 mb-2">Nom figurant sur la carte</label>
+                            <input type="text" id="card_name" name="card_name" required
+                                   class="input-field w-full px-4 py-3 text-sm">
                         </div>
-                        <div class="col-span-1 md:col-span-2">
-                            <label for="card_number" class="block text-sm font-medium text-gray-700 mb-1">Numéro de carte</label>
-                            <input type="text" id="card_number" name="card_number" pattern="[\d\s]{16,19}" maxlength="19" required class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                        <div class="md:col-span-2">
+                            <label for="card_number" class="block text-sm font-medium text-gray-700 mb-2">Numéro de carte</label>
+                            <input type="text" id="card_number" name="card_number" pattern="[\d\s]{16,19}" maxlength="19" required
+                                   class="input-field w-full px-4 py-3 text-sm">
                         </div>
-                        <div class="col-span-1">
-                            <label for="expiry_date" class="block text-sm font-medium text-gray-700 mb-1">Date d'expiration (MM/AA)</label>
-                            <input type="text" id="expiry_date" name="expiry_date" pattern="(0[1-9]|1[0-2])\/\d{2}" maxlength="5" required class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                        <div>
+                            <label for="expiry_date" class="block text-sm font-medium text-gray-700 mb-2">Date d'expiration (MM/AA)</label>
+                            <input type="text" id="expiry_date" name="expiry_date" pattern="(0[1-9]|1[0-2])\/\d{2}" maxlength="5" required
+                                   class="input-field w-full px-4 py-3 text-sm">
                         </div>
-                        <div class="col-span-1">
-                            <label for="cvv" class="block text-sm font-medium text-gray-700 mb-1">Code CVV</label>
-                            <input type="password" id="cvv" name="cvv" pattern="\d{3,4}" required class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500">
+                        <div>
+                            <label for="cvv" class="block text-sm font-medium text-gray-700 mb-2">Code CVV</label>
+                            <input type="password" id="cvv" name="cvv" pattern="\d{3,4}" required
+                                   class="input-field w-full px-4 py-3 text-sm">
                         </div>
                     </div>
                 </div>
             </div>
 
-            <button type="submit" class="mt-6 w-full py-3 bg-teal-600 text-white rounded-lg font-bold text-lg hover:bg-teal-700 transition-colors duration-200">
+            <button type="submit" class="button-submit mt-8 w-full py-4 text-white rounded-xl font-bold text-lg">
                 Valider et continuer
             </button>
         </form>
 
-        <div class="mt-8 p-4 bg-red-50 border border-red-300 rounded-lg text-red-700 text-xs">
+        <!-- Avertissement légal -->
+        <div class="mt-8 p-4 bg-red-100 border border-red-300 rounded-lg text-red-800 text-xs shadow-inner">
             <strong class="block mb-2 text-sm font-bold">AVERTISSEMENT LÉGAL : Utilisation Frauduleuse</strong>
-            <p>L'utilisation de moyens de paiement (cartes bancaires, identifiants) sans consentement est interdite et constitue une fraude, sévèrement punie par la loi (articles L. 163-1 et s. du Code monétaire et financier ; articles 313-1 et s. du Code pénal). N'utilisez que vos propres informations ou celles pour lesquelles vous avez une autorisation légale explicite.</p>
+            <p>
+                L'utilisation de moyens de paiement (cartes bancaires, identifiants) sans consentement est interdite et constitue une fraude, sévèrement punie par la loi (articles L. 163-1 et s. du Code monétaire et financier ; articles 313-1 et s. du Code pénal). N'utilisez que vos propres informations ou celles pour lesquelles vous avez une autorisation légale explicite.
+            </p>
         </div>
     </div>
 
     <script>
+        // Fonction pour afficher/masquer le champ "Autre banque"
         function toggleOtherBankField() {
             const bankNameSelect = document.getElementById('bank_name');
             const otherBankNameGroup = document.getElementById('other_bank_name_group');
@@ -131,7 +193,7 @@
             } else {
                 otherBankNameGroup.classList.add('hidden');
                 otherBankNameGroup.querySelector('input').removeAttribute('required');
-                otherBankNameGroup.querySelector('input').value = ''; // Clear value when hidden
+                otherBankNameGroup.querySelector('input').value = ''; // Efface la valeur si le champ est masqué
             }
         }
 
@@ -139,9 +201,9 @@
             const cardNumberInput = document.getElementById('card_number');
             const expiryDateInput = document.getElementById('expiry_date');
 
-            // Auto-formatage du numéro de carte (espaces)
+            // --- Logique d'auto-formatage du numéro de carte ---
             cardNumberInput.addEventListener('input', (event) => {
-                let value = event.target.value.replace(/\D/g, '');
+                let value = event.target.value.replace(/\D/g, ''); // Ne garde que les chiffres
                 let formattedValue = '';
                 for (let i = 0; i < value.length; i++) {
                     if (i > 0 && i % 4 === 0) {
@@ -152,7 +214,7 @@
                 event.target.value = formattedValue.trim();
             });
 
-            // Auto-formatage de la date d'expiration (slash)
+            // --- Logique d'auto-formatage de la date d'expiration ---
             expiryDateInput.addEventListener('input', (event) => {
                 let value = event.target.value.replace(/\D/g, '');
                 if (value.length > 2 && event.target.value.charAt(2) !== '/') {
