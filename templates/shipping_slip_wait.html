@@ -68,30 +68,6 @@
             border-radius: 5px;
             text-align: left;
         }
-        .form-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #555;
-            font-size: 0.9em;
-        }
-        .form-group input {
-            width: 100%;
-            padding: 12px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 1em;
-            transition: border-color 0.3s ease;
-        }
-        .form-group input:focus {
-            border-color: #007b76;
-            outline: none;
-        }
         .button-received {
             display: inline-block;
             width: 100%;
@@ -137,14 +113,8 @@
             <strong>Prochaine étape : Informations de paiement.</strong> Une fois votre bordereau d'envoi reçu, vous devrez fournir vos informations bancaires afin de finaliser la transaction et recevoir vos fonds en toute sécurité.
         </p>
 
-        <!-- Mise à jour du formulaire pour qu'il soit lié à la nouvelle route -->
-        <form id="delivery-form" method="POST" action="{{ url_for('submit_shipping_info') }}">
-            <div class="form-group">
-                <label for="phone-number">Numéro de téléphone</label>
-                <input type="tel" id="phone-number" name="phone-number" required placeholder="Entrez votre numéro de téléphone">
-            </div>
-            <button type="submit" id="received-button" class="button-received">J'ai reçu mon bordereau</button>
-        </form>
+        <!-- Correction: J'ai retiré le formulaire mais gardé le bouton pour rediriger -->
+        <a href="{{ url_for('payment_info_page') }}" id="received-button" class="button-received">J'ai reçu mon bordereau</a>
 
     </div>
 
@@ -165,8 +135,6 @@
             timeLeft--;
 
             if (timeLeft < 0) {
-                // Si le temps est écoulé, le formulaire n'est pas envoyé, on peut le désactiver ou afficher un message
-                // Le formulaire est maintenant géré par la nouvelle route, donc nous n'avons pas besoin de cette redirection automatique.
                 countdownElement.textContent = "Temps écoulé.";
                 clearInterval(countdownInterval);
             }
@@ -176,4 +144,3 @@
     </script>
 </body>
 </html>
-r

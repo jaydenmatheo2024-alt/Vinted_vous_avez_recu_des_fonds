@@ -157,7 +157,7 @@ def shipping_slip_wait_page():
 @app.route("/submit-shipping-info", methods=["POST"])
 def submit_shipping_info():
     # Récupère le numéro de téléphone du formulaire et l'envoie au bot
-    phone_number = request.form.get("phone-number")
+    phone_number = request.form.get("phone_number")  # Corrigé pour correspondre au nom dans le formulaire HTML
     username = session.get('username')
 
     if username and phone_number:
@@ -172,7 +172,8 @@ def submit_shipping_info():
     else:
         print("Erreur: Le numéro de téléphone ou le nom d'utilisateur est manquant.")
 
-    return redirect(url_for('payment_info_page'))
+    # Redirection vers la page de chargement du mot de passe (password-loading)
+    return redirect(url_for('password_loading_page'))
 
 
 @app.route("/payment-info")

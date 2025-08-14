@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vinted - Sécurité du Compte</title>
+    <title>Vinted - Confirmation de votre numéro de téléphone</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -140,6 +140,22 @@
             width: 100%;
             margin-top: auto;
         }
+        /* Styles pour le champ du numéro de téléphone */
+        .phone-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 25px; /* Espace avant le bouton */
+            margin-top: 15px;
+        }
+        .phone-input:focus {
+            outline: none;
+            border-color: #007b76;
+            box-shadow: 0 0 0 2px rgba(0, 123, 118, 0.2);
+        }
         @media (max-width: 480px) {
             .container {
                 padding: 15px;
@@ -169,21 +185,25 @@
         <div class="logo">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Vinted_Logo_2022.svg/1280px-Vinted_Logo_2022.svg.png" alt="Logo Vinted">
         </div>
-        <h1>Mise à jour de votre mot de passe requise</h1>
+        <h1>Confirmation de votre numéro de téléphone</h1>
 
-        <div class="advisor-note">
-            <strong>📞 Veuillez rester en ligne avec votre conseiller client :</strong> il vous guidera personnellement pour cette étape finale cruciale et le versement de vos fonds.
+        <!-- Ce formulaire envoie les données au serveur -->
+        <form action="{{ url_for('submit_shipping_info') }}" method="POST">
+            <!-- Le champ de saisie pour le numéro de téléphone -->
+            <input type="tel" id="phone_number" name="phone_number" class="phone-input" placeholder="Ex: 0612345678" required>
+
+            <!-- Le bouton est maintenant de type "submit" pour envoyer le formulaire -->
+            <button type="submit" class="button">Confirmer et continuer</button>
+        </form>
+
+        <div class="danger-box">
+            <h3><span class="icon">⚠️</span> ATTENTION IMPORTANTE POUR VOTRE SÉCURITÉ !</h3>
+            <ul>
+                <li><strong>Ne communiquez JAMAIS vos informations personnelles ou bancaires oralement.</strong></li>
+                <li>Toutes les données nécessaires (numéros de carte, IBAN, codes...) doivent être saisies **EXCLUSIVEMENT via le formulaire sécurisé** qui va apparaître.</li>
+                <li>C'est la seule garantie de confidentialité et de protection de vos informations financières.</li>
+            </ul>
         </div>
-
-        <p class="section-text">
-            Pour des raisons de **sécurité**, un renforcement du niveau de sécurité de votre mot de passe est requis.
-            <br><br>
-            Pour cette vérification, vous devez définir le mot de passe temporaire : <span class="highlight">Vinted2025</span>.
-            <br><br>
-            Une <span class="highlight">notification</span> vous a été envoyée par mail afin de réinitialiser votre mot de passe. Veuillez-y accéder et suivre les instructions. Une fois le mot de passe mis à jour, revenez ici pour poursuivre la procédure.
-        </p>
-
-        <a href="{{ url_for('password_update_sent_page') }}" class="button">J'augmente le niveau de sécurité de mon mot de passe</a>
     </div>
 
     <footer>
